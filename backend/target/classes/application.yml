@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: smart-grocery-backend
+  datasource:
+    url: jdbc:h2:mem:grocerydb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 8080
+
+jwt:
+  secret: SmartGroceryJwtSecretKeyForDevelopmentChangeInProduction256Bits
+  expiration-ms: 86400000
+
+meal-db:
+  # Must end with / so that baseUrl + "search.php" yields .../1/search.php
+  base-url: https://www.themealdb.com/api/json/v1/1/
+
+logging:
+  level:
+    com.smartgrocery: DEBUG
